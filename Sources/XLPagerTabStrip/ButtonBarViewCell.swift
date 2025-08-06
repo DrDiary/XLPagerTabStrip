@@ -27,6 +27,7 @@ import Foundation
 
 open class ButtonBarViewCell: UICollectionViewCell {
 
+    @IBOutlet weak var badgeImageView: UIImageView!
     @IBOutlet open var imageView: UIImageView!
     @IBOutlet open var label: UILabel!
 
@@ -49,5 +50,10 @@ open class ButtonBarViewCell: UICollectionViewCell {
                 accessibilityTraits.remove(.selected)
             }
         }
+    }
+    
+    func configureBadge(_ image: UIImage?) {
+        badgeImageView.isHidden = image == nil
+        badgeImageView.image = image
     }
 }

@@ -28,13 +28,15 @@ import UIKit
 public struct IndicatorInfo {
 
     public var title: String?
+    public var badgeIconImage: UIImage?
     public var image: UIImage?
     public var highlightedImage: UIImage?
     public var accessibilityLabel: String?
     public var userInfo: Any?
     
-    public init(title: String?) {
+    public init(title: String?, badgeIconImage: UIImage? = nil) {
         self.title = title
+        self.badgeIconImage = badgeIconImage
         self.accessibilityLabel = title
     }
     
