@@ -349,6 +349,9 @@ open class ButtonBarPagerTabStripViewController: PagerTabStripViewController, Pa
         cell.accessibilityTraits.insert([.button, .header])
         return cell
     }
+    
+    open func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {
+    }
 
     // MARK: - UIScrollViewDelegate
 
