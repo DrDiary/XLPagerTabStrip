@@ -46,6 +46,7 @@ public struct ButtonBarPagerTabStripSettings {
         public var buttonBarBackgroundColor: UIColor?
         public var buttonBarMinimumInteritemSpacing: CGFloat?
         public var buttonBarMinimumLineSpacing: CGFloat?
+        public var buttonBarTopContentInset: CGFloat?
         public var buttonBarLeftContentInset: CGFloat?
         public var buttonBarRightContentInset: CGFloat?
 
@@ -119,13 +120,14 @@ open class ButtonBarPagerTabStripViewController: PagerTabStripViewController, Pa
         let buttonBarViewAux = buttonBarView ?? {
                 let flowLayout = UICollectionViewFlowLayout()
                 flowLayout.scrollDirection = .horizontal
+                let buttonBarTopInset = settings.style.buttonBarTopContentInset ?? 0
                 let buttonBarHeight = settings.style.buttonBarHeight ?? 44
-                let buttonBar = ButtonBarView(frame: CGRect(x: 0, y: 0, width: view.frame.size.width, height: buttonBarHeight), collectionViewLayout: flowLayout)
+                let buttonBar = ButtonBarView(frame: CGRect(x: 0, y: buttonBarTopInset, width: view.frame.size.width, height: buttonBarHeight), collectionViewLayout: flowLayout)
                 buttonBar.backgroundColor = .orange
                 buttonBar.selectedBar.backgroundColor = .black
                 buttonBar.autoresizingMask = .flexibleWidth
                 var newContainerViewFrame = containerView.frame
-                newContainerViewFrame.origin.y = buttonBarHeight
+                newContainerViewFrame.origin.y = buttonBarTopInset + buttonBarHeight
                 newContainerViewFrame.size.height = containerView.frame.size.height - (buttonBarHeight - containerView.frame.origin.y)
                 containerView.frame = newContainerViewFrame
                 return buttonBar
